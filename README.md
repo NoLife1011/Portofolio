@@ -1,22 +1,105 @@
-﻿# Portofolio Farrel R P
+# Farrel R P — Portfolio
 
-Website portofolio Frontend Developer menggunakan React, Vite, dan Tailwind CSS. Dokumen desain dan konten tersedia di [docs](docs/README.md).
+Tahap 7A — penyesuaian tablet dan HP sedang dikerjakan. **Khusus pengembangan.**
 
-## Menjalankan secara lokal
+Lingkup aktif dibatasi sampai Tahap 7A (tablet/mobile) dan 7B (QA akhir), lalu berhenti untuk review pemilik. Tahap publikasi dihapus dari rencana aktif atas arahan pemilik pada 17 Desember 2026. Pekerjaan setelah Tahap 7 menunggu arahan baru.
 
-Pastikan Node.js tersedia, lalu jalankan:
+Laporan terbaru tersedia di [M07A_STATUS.md](M07A_STATUS.md). Jalankan `npm run dev` untuk meninjau beranda pada ukuran desktop, tablet, atau HP. Konten bertanda draf dan placeholder hanya tersedia dalam development. Bagian tanpa data asli disembunyikan pada build statis. Galeri komponen dapat dibuka melalui Lihat komponen dasar di bawah halaman.
 
-```bash
+Konfigurasi domain resmi memakai VITE_SITE_URL pada .env.local. Jika domain belum diisi, build menghilangkan canonical dan belum membuat sitemap. Metadata dasar dan JSON-LD profil tetap tersedia. Indexing masih dinonaktifkan melalui site.indexable sampai release disetujui. Jalankan npm run measure:build untuk estimasi ukuran gzip seluruh artefak, yang terpisah dari pengukuran transfer awal dan Lighthouse.
+
+Formspree SDK 3.0.0 sudah terpasang dan adapter terhubung. Isi identifier publik VITE_FORMSPREE_FORM_ID di .env.local setelah form uji tersedia, lalu restart dev server. Konfigurasi kosong membuat formulir unavailable. Pengiriman nyata, penerima email, Workflow, spam protection, privasi/retensi dan inbox diverifikasi setelah konfigurasi pemilik tersedia. Jangan masukkan token administratif atau password email ke frontend.
+
+## Kontak lokal tanpa akun Formspree
+
+Form ID belum diperlukan untuk meninjau tampilan. Biarkan `VITE_FORMSPREE_FORM_ID` kosong; `.env.local` tidak perlu dibuat untuk mode ini. Jalankan `npm run dev`, lalu buka bagian Kontak pada beranda development. Formulir menampilkan pemberitahuan layanan belum tersedia dan tombol kirim nonaktif.
+
+Untuk menguji validasi, status pengiriman, sukses dan kegagalan secara lokal:
+
+```powershell
+npm test -- tests/unit/contact.test.ts tests/components/ContactForm.test.tsx tests/components/Formspree.test.tsx tests/unit/formspree-ssr.test.ts
+```
+
+Tes memakai mock, tanpa mengirim email nyata. Pada build statis, bagian kontak disembunyikan selama form ID dan seluruh tautan kontak masih kosong. Aktivasi provider serta pemeriksaan inbox dikerjakan nanti setelah form uji tersedia.
+
+Karya yang sudah diizinkan untuk publikasi dimasukkan ke `app/content/projects.ts` mengikuti tipe `app/types/project.ts`. Daftar ini menggerakkan galeri, karya unggulan, studi kasus, metadata dan URL pre-render. Konfigurasi build memvalidasi data dan keberadaan aset lokal di public/. Daftar masih kosong sampai karya asli tersedia. Fixture pengujian hanya berada di tests/fixtures/.
+Dokumentasi resmi: [docs/README.md](docs/README.md),
+[Development Roadmap v3.1](docs/panduan_development_roadmap.md).
+Lihat [M01_STATUS.md](M01_STATUS.md) untuk bukti dan pekerjaan tersisa.
+
+## Prasyarat
+
+- Node.js 24 LTS dan npm (periksa `node -v`, `npm -v`).
+- Git; Windows PowerShell atau terminal lain.
+- Akses registry npm dan unduhan browser Playwright.
+
+## Instalasi pertama
+
+Ekstrak ZIP, buka terminal pada folder `portfolio-m01` (berisi `package.json`).
+
+```powershell
+node -v
+npm -v
+git --version
 npm install
+npm ls react react-dom react-router @react-router/dev @react-router/node vite tailwindcss vitest
+npm run format
+npm run check
+```
+
+`npm install` membuat `package-lock.json`. Range versi paket merupakan pilihan
+awal, **belum diuji**. Pastikan paket React Router berada pada v7 dan versi
+paket router/node/dev selaras, React dan React DOM selaras, Vitest dan
+coverage-v8 selaras; jangan gunakan `--force` atau `--legacy-peer-deps` untuk
+menutupi masalah kompatibilitas. Periksa hasil instalasi serta advisory,
+perbaiki konflik, dan simpan lockfile setelah verifikasi. Setelah lockfile
+tersedia, gunakan `npm ci` untuk instalasi berikutnya.
+
+## Development dan production build lokal
+
+```powershell
 npm run dev
 ```
 
-Pada PowerShell dengan pembatasan skrip, gunakan `npm.cmd install` dan `npm.cmd run dev`. Untuk build produksi jalankan `npm run build`; uji hasilnya dengan `npm run preview`. Server hosting perlu mengarahkan URL `/proyek/*` ke `index.html` untuk mendukung halaman detail saat dibuka langsung.
+Buka URL localhost yang ditampilkan terminal. Hentikan dengan Ctrl+C. Halaman
+menampilkan kerangka navigasi dan galeri komponen development. Selanjutnya:
 
-## Mengganti konten
+```powershell
+npm run build
+npm run preview
+```
 
-Ubah profil, kategori keahlian, daftar proyek, dan tautan kontak di `src/data.js`. Kartu dan detail proyek saat ini adalah placeholder; sesuaikan komponen detail di `src/main.jsx` dengan data proyek asli sebelum dipublikasikan. Ganti ilustrasi placeholder dengan screenshot karya asli dan periksa teks alternatifnya.
+Buka `http://127.0.0.1:4173/`. Periksa `build/client/index.html` dan utility
+Tailwind. Hentikan preview sebelum menjalankan test browser berikut.
 
-## Formulir kontak
+```powershell
+npx playwright install chromium
+npm run test:e2e
+```
 
-Formulir dinonaktifkan sampai layanan pengiriman dikonfigurasi. Buat file `.env.local` dari `.env.example` dan isi `VITE_CONTACT_ENDPOINT` dengan endpoint publik yang menerima POST JSON berisi `name`, `email`, dan `message`, serta mengembalikan status HTTP sukses jika pengiriman berhasil. Jangan menaruh kunci rahasia di variabel Vite karena nilainya terlihat di browser. Pastikan layanan mengizinkan origin situs (CORS), lalu uji pengiriman dan penerimaan pesan. Pesan sukses hanya tampil setelah respons berhasil.
+`npm run check` mencakup lint, format check, typecheck (termasuk route typegen),
+Vitest dan build. `test:e2e` membangun ulang dan menyalakan server statis serta development lokal melalui global setup. Host pengujian berjalan pada proses Node tersendiri; teardown menutup server lewat API Vite/Node dan menunggu proses selesai. Server yang sudah memakai port 4173 atau 5173 harus dihentikan oleh pemilik terlebih dahulu; runner tidak mengambil alih server tersebut.
+Tes browser juga mengukur transfer awal beranda desktop 1440px dengan cache nonaktif dan gzip pada preview lokal. Rincian resource serta batas per kategori disimpan sebagai `initial-transfer.json` di folder hasil test performance dalam `test-results/`. Pengukuran ini berlaku untuk konten build saat diuji; aset final, provider aktif, studi kasus dan kompresi hosting perlu diperiksa kembali.
+`npm run test:coverage` tersedia untuk eksplorasi; gate 80% logika inti
+baru diterapkan ketika modul tersebut tersedia. axe otomatis tidak membuktikan
+kepatuhan WCAG. Audit Lighthouse dan cross-browser lengkap mengikuti M07.
+
+## Git lokal
+
+ZIP tidak menyertakan direktori `.git`. Setelah verifikasi lokal berhasil:
+
+```powershell
+git init -b main
+git switch -c chore/project-initialization
+git add .
+git status
+git commit -m "chore: initialize portfolio project"
+```
+
+Pastikan tidak ada file privat, `.env`, atau `node_modules` yang ikut commit.
+Pemilik mengatur identity Git dan remote GitHub yang diinginkan. Tidak ada
+remote atau deployment otomatis pada starter ini. Jangan langsung publish.
+
+## Lingkup saat ini
+
+Beranda statis, fondasi komponen, navbar/footer, menu mobile, anchor, route studi kasus dan halaman tidak ditemukan tersedia. Build menghasilkan 404.html, dan preview lokal menyajikannya dengan HTTP 404 untuk URL yang tidak ada. Konten karya asli dan integrasi Formspree mengikuti tahap berikutnya. Font asli masih perlu dilengkapi. Noindex/robots aktif selama pengembangan. Gunakan starter ini untuk pemeriksaan lokal.

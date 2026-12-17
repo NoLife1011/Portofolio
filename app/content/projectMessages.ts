@@ -1,0 +1,22 @@
+export const projectMessages = {
+  title: "Karya",
+  featured: "Karya unggulan",
+  viewDetails: "Lihat Detail",
+  demo: "Coba Demo",
+  repository: "Lihat Kode",
+  back: "Kembali ke Karya",
+  overview: "Tentang proyek",
+  objective: "Tujuan",
+  contributions: "Peran dan kontribusi",
+  features: "Fitur utama",
+  challenges: "Tantangan dan solusi",
+  results: "Hasil",
+  learnings: "Pembelajaran",
+  gallery: "Tampilan proyek",
+  categories: {
+    personal: "Proyek pribadi",
+    practice: "Proyek latihan",
+    collaboration: "Kolaborasi",
+    professional: "Profesional",
+  },
+} as const;

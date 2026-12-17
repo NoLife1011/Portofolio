@@ -1,0 +1,12 @@
+docs/
+M01_STATUS.md
+package-lock.json
+node_modules/
+build/
+.react-router/
+.vite/
+.vitest/
+coverage/
+playwright-report/
+test-results/
+.wrangler/

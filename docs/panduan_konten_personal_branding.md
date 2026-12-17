@@ -1,5 +1,11 @@
 ﻿# Panduan Konten Personal Branding
 
+## Ringkasan praktis
+
+Tampilkan Farrel R P sebagai Frontend Developer untuk recruiter. Gunakan bahasa Indonesia dan fakta yang dikonfirmasi pemilik. Lengkapi karya, kemampuan, pengalaman, dan kontak sebelum publikasi.
+
+Detail aturan, nilai, contoh, dan kriteria pemeriksaan tersedia pada bagian berikut. Status pelaksanaan terbaru dicatat di [laporan M01](../M01_STATUS.md).
+
 ## Identitas dan audiens
 
 - Nama acuan: Farrel R P.
