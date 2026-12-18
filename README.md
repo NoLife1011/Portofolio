@@ -1,10 +1,12 @@
 # Farrel R P — Portfolio
 
-Tahap 7A — penyesuaian tablet dan HP sedang dikerjakan. **Khusus pengembangan.**
+Tahap 7B — pengujian akhir lokal sedang berlangsung. **Khusus pengembangan.**
 
 Lingkup aktif dibatasi sampai Tahap 7A (tablet/mobile) dan 7B (QA akhir), lalu berhenti untuk review pemilik. Tahap publikasi dihapus dari rencana aktif atas arahan pemilik pada 17 Desember 2026. Pekerjaan setelah Tahap 7 menunggu arahan baru.
 
-Laporan terbaru tersedia di [M07A_STATUS.md](M07A_STATUS.md). Jalankan `npm run dev` untuk meninjau beranda pada ukuran desktop, tablet, atau HP. Konten bertanda draf dan placeholder hanya tersedia dalam development. Bagian tanpa data asli disembunyikan pada build statis. Galeri komponen dapat dibuka melalui Lihat komponen dasar di bawah halaman.
+Jalankan `npm run dev` untuk meninjau beranda pada ukuran desktop, tablet, atau HP. Konten bertanda draf dan placeholder hanya tersedia dalam development. Bagian tanpa data asli disembunyikan pada build statis. Galeri komponen dapat dibuka melalui Lihat komponen dasar di bawah halaman.
+
+Pekerjaan yang masih terbuka mencakup karya dan aset asli, verifikasi domain resmi, Lighthouse, pengujian Firefox/WebKit, serta tinjauan perangkat dan aksesibilitas manual. Aktivasi Formspree dan pengiriman uji dijadwalkan setelah Tahap 7 sesuai arahan pemilik.
 
 Konfigurasi domain resmi memakai VITE_SITE_URL pada .env.local. Jika domain belum diisi, build menghilangkan canonical dan belum membuat sitemap. Metadata dasar dan JSON-LD profil tetap tersedia. Indexing masih dinonaktifkan melalui site.indexable sampai release disetujui. Jalankan npm run measure:build untuk estimasi ukuran gzip seluruh artefak, yang terpisah dari pengukuran transfer awal dan Lighthouse.
 
@@ -25,7 +27,6 @@ Tes memakai mock, tanpa mengirim email nyata. Pada build statis, bagian kontak d
 Karya yang sudah diizinkan untuk publikasi dimasukkan ke `app/content/projects.ts` mengikuti tipe `app/types/project.ts`. Daftar ini menggerakkan galeri, karya unggulan, studi kasus, metadata dan URL pre-render. Konfigurasi build memvalidasi data dan keberadaan aset lokal di public/. Daftar masih kosong sampai karya asli tersedia. Fixture pengujian hanya berada di tests/fixtures/.
 Dokumentasi resmi: [docs/README.md](docs/README.md),
 [Development Roadmap v3.1](docs/panduan_development_roadmap.md).
-Lihat [M01_STATUS.md](M01_STATUS.md) untuk bukti dan pekerjaan tersisa.
 
 ## Prasyarat
 
@@ -80,9 +81,7 @@ npm run test:e2e
 `npm run check` mencakup lint, format check, typecheck (termasuk route typegen),
 Vitest dan build. `test:e2e` membangun ulang dan menyalakan server statis serta development lokal melalui global setup. Host pengujian berjalan pada proses Node tersendiri; teardown menutup server lewat API Vite/Node dan menunggu proses selesai. Server yang sudah memakai port 4173 atau 5173 harus dihentikan oleh pemilik terlebih dahulu; runner tidak mengambil alih server tersebut.
 Tes browser juga mengukur transfer awal beranda desktop 1440px dengan cache nonaktif dan gzip pada preview lokal. Rincian resource serta batas per kategori disimpan sebagai `initial-transfer.json` di folder hasil test performance dalam `test-results/`. Pengukuran ini berlaku untuk konten build saat diuji; aset final, provider aktif, studi kasus dan kompresi hosting perlu diperiksa kembali.
-`npm run test:coverage` tersedia untuk eksplorasi; gate 80% logika inti
-baru diterapkan ketika modul tersebut tersedia. axe otomatis tidak membuktikan
-kepatuhan WCAG. Audit Lighthouse dan cross-browser lengkap mengikuti M07.
+`npm run test:coverage` mengukur logika konten, SEO, validasi dan integrasi kontak. Ambang gabungan untuk statements, branches, functions dan lines masing-masing 80%. Laporan HTML tersedia di `coverage/index.html`.
 
 ## Git lokal
 

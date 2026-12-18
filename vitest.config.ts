@@ -11,7 +11,14 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],
-      include: ["app/**/*.ts", "app/**/*.tsx"],
+      include: [
+        "app/lib/{content,seo}.ts",
+        "app/features/contact/contact.validation.ts",
+        "app/features/contact/contact.service.ts",
+        "app/features/contact/components/FormspreeContactForm.tsx",
+        "scripts/generate-seo.ts",
+      ],
+      thresholds: { statements: 80, branches: 80, functions: 80, lines: 80 },
     },
   },
 });

@@ -1,5 +1,20 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function expectHeadingBelowNavbar(page: Page, name: string) {
+  const heading = page.getByRole("heading", { name, exact: true });
+  const navbar = page.getByRole("banner");
+  await expect(heading).toBeInViewport({ ratio: 1 });
+  await expect
+    .poll(async () => {
+      const [title, header] = await Promise.all([
+        heading.boundingBox(),
+        navbar.boundingBox(),
+      ]);
+      return Boolean(title && header && title.y >= header.y + header.height);
+    })
+    .toBe(true);
+}
 
 test("desktop anchors, refresh and history work in the development shell", async ({
   page,
@@ -11,21 +26,21 @@ test("desktop anchors, refresh and history work in the development shell", async
     .click();
   await expect(page).toHaveURL(/#karya$/);
   await expect(page.locator("#karya")).toBeFocused();
+  await expectHeadingBelowNavbar(page, "Karya");
   await expect(
     page
       .getByRole("navigation", { name: "Navigasi utama" })
       .getByRole("link", { name: "Karya", exact: true }),
   ).toHaveAttribute("aria-current", "location");
   await page.reload();
-  await expect(
-    page.getByRole("heading", { name: "Karya", exact: true }),
-  ).toBeVisible();
+  await expectHeadingBelowNavbar(page, "Karya");
   await page
     .getByRole("navigation", { name: "Navigasi utama" })
     .getByRole("link", { name: "Beranda", exact: true })
     .click();
   await page.goBack();
   await expect(page).toHaveURL(/#karya$/);
+  await expectHeadingBelowNavbar(page, "Karya");
   await page.goForward();
   await expect(page).toHaveURL(/#beranda$/);
 });
@@ -76,6 +91,7 @@ test("mobile menu keeps its final link reachable on a short screen", async ({
   await navigation.getByRole("link", { name: "Kontak" }).click();
   await expect(page.locator("#kontak")).toBeFocused();
   await expect(navigation).toBeHidden();
+  await expectHeadingBelowNavbar(page, "Mari terhubung.");
 });
 
 test("skip link works and shell has no detected axe violations", async ({

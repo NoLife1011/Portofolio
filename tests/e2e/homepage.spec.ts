@@ -27,6 +27,44 @@ test("development homepage reflows on phones and tablets", async ({
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
+test.describe("phone with enlarged text", () => {
+  test.use({
+    viewport: { width: 320, height: 640 },
+    hasTouch: true,
+    isMobile: true,
+  });
+
+  test("keeps contact and navigation accessible by touch", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("http://127.0.0.1:5173/");
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%";
+    });
+    await expect(page.locator("html")).toHaveCSS("font-size", "32px");
+    expect(await page.evaluate(() => window.innerWidth)).toBe(320);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+
+    const trigger = page.getByRole("button", { name: "Buka menu" });
+    await trigger.tap();
+    const menu = page.getByRole("navigation", { name: "Navigasi mobile" });
+    await menu.getByRole("link", { name: "Kontak" }).tap();
+    await expect(page.locator("#kontak")).toBeFocused();
+    await expect(menu).toBeHidden();
+    const form = page.getByRole("form", { name: "Formulir kontak" });
+    await expect(form.getByLabel("Pesan")).toBeVisible();
+    await expect(
+      form.getByRole("button", { name: "Kirim Pesan" }),
+    ).toBeDisabled();
+    expect(
+      await form.evaluate((element) => element.scrollWidth),
+    ).toBeLessThanOrEqual(
+      await form.evaluate((element) => element.clientWidth),
+    );
+  });
+});
+
 test("desktop homepage sections, preview selection and CTAs work", async ({
   page,
 }) => {
