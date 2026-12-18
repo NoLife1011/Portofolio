@@ -14,7 +14,10 @@ export function RouteFocus() {
         return;
       }
       const section = document.getElementById(id);
-      section?.scrollIntoView();
+      // History can record a position before a smooth scroll reaches its anchor.
+      if (navigationType === "POP") {
+        section?.scrollIntoView({ behavior: "instant" });
+      }
       section?.focus({ preventScroll: true });
     } else if (navigationType !== "POP") {
       document.getElementById("main-content")?.focus({ preventScroll: true });

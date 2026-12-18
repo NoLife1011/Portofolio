@@ -19,7 +19,13 @@ async function expectHeadingBelowNavbar(page: Page, name: string) {
 test("desktop anchors, refresh and history work in the development shell", async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("http://127.0.0.1:5173/");
+  const scrollPositions = await page.evaluateHandle(() => {
+    const positions: number[] = [];
+    window.addEventListener("scroll", () => positions.push(window.scrollY));
+    return positions;
+  });
   await page
     .getByRole("navigation", { name: "Navigasi utama" })
     .getByRole("link", { name: "Karya", exact: true })
@@ -27,6 +33,11 @@ test("desktop anchors, refresh and history work in the development shell", async
   await expect(page).toHaveURL(/#karya$/);
   await expect(page.locator("#karya")).toBeFocused();
   await expectHeadingBelowNavbar(page, "Karya");
+  await expect
+    .poll(() =>
+      scrollPositions.evaluate((positions) => new Set(positions).size),
+    )
+    .toBeGreaterThan(2);
   await expect(
     page
       .getByRole("navigation", { name: "Navigasi utama" })
@@ -38,11 +49,34 @@ test("desktop anchors, refresh and history work in the development shell", async
     .getByRole("navigation", { name: "Navigasi utama" })
     .getByRole("link", { name: "Beranda", exact: true })
     .click();
+  await expect(page.locator("#beranda")).toBeFocused();
+  await expect(page.locator("#home-title")).toBeInViewport({ ratio: 1 });
   await page.goBack();
   await expect(page).toHaveURL(/#karya$/);
   await expectHeadingBelowNavbar(page, "Karya");
   await page.goForward();
   await expect(page).toHaveURL(/#beranda$/);
+  await expect(page.locator("#home-title")).toBeInViewport({ ratio: 1 });
+});
+
+test("reduced motion keeps section navigation and removes parallax", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("http://127.0.0.1:5173/");
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  const works = page.locator("#karya");
+  expect(
+    await works.evaluate(
+      (section) => getComputedStyle(section, "::before").animationName,
+    ),
+  ).toBe("none");
+  await page
+    .getByRole("navigation", { name: "Navigasi utama" })
+    .getByRole("link", { name: "Karya", exact: true })
+    .click();
+  await expect(works).toBeFocused();
+  await expectHeadingBelowNavbar(page, "Karya");
 });
 
 test("mobile menu supports Escape, focus return and selection", async ({

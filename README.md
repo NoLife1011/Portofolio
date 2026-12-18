@@ -8,6 +8,8 @@ Jalankan `npm run dev` untuk meninjau beranda pada ukuran desktop, tablet, atau 
 
 Pekerjaan yang masih terbuka mencakup karya dan aset asli, verifikasi domain resmi, Lighthouse, pengujian Firefox/WebKit, serta tinjauan perangkat dan aksesibilitas manual. Aktivasi Formspree dan pengiriman uji dijadwalkan setelah Tahap 7 sesuai arahan pemilik.
 
+Verifikasi perubahan tema luar angkasa dan navigasi bagian lulus pemeriksaan `npm run check` dengan 37 tes unit dan build statis. Seluruh 19 tes Playwright Chromium lulus, termasuk gulir halus, riwayat, reduced motion, aksesibilitas otomatis, dan batas transfer awal. Pratinjau lokal diperiksa pada lebar 1440, 768, dan 390 piksel.
+
 Konfigurasi domain resmi memakai VITE_SITE_URL pada .env.local. Jika domain belum diisi, build menghilangkan canonical dan belum membuat sitemap. Metadata dasar dan JSON-LD profil tetap tersedia. Indexing masih dinonaktifkan melalui site.indexable sampai release disetujui. Jalankan npm run measure:build untuk estimasi ukuran gzip seluruh artefak, yang terpisah dari pengukuran transfer awal dan Lighthouse.
 
 Formspree SDK 3.0.0 sudah terpasang dan adapter terhubung. Isi identifier publik VITE_FORMSPREE_FORM_ID di .env.local setelah form uji tersedia, lalu restart dev server. Konfigurasi kosong membuat formulir unavailable. Pengiriman nyata, penerima email, Workflow, spam protection, privasi/retensi dan inbox diverifikasi setelah konfigurasi pemilik tersedia. Jangan masukkan token administratif atau password email ke frontend.

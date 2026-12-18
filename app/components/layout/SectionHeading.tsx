@@ -11,7 +11,9 @@ export function SectionHeading({
 }) {
   return (
     <div className="mb-6 space-y-3">
-      <h2 id={id}>{title}</h2>
+      <h2 id={id} className="section-title">
+        {title}
+      </h2>
       {description && (
         <p className="max-w-prose text-secondary">{description}</p>
       )}

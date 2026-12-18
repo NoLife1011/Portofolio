@@ -3,6 +3,7 @@ import { profile } from "~/content/profile";
 import { ButtonLink } from "~/components/ui/Button";
 import { BentoGrid } from "~/components/layout/BentoGrid";
 import { publishedProjects } from "~/content/projects";
+import { CelestialArt } from "./CelestialArt";
 
 export function HeroSection() {
   return (
@@ -50,13 +51,7 @@ export function HeroSection() {
           )}
         </div>
         <div className="hero-art col-span-4 lg:col-span-5" aria-hidden="true">
-          <div className="hero-moon" />
-          <div className="hero-horizon" />
-          <div className="hero-figure">
-            <div className="figure-head" />
-            <div className="figure-body" />
-          </div>
-          <div className="hero-brush" />
+          <CelestialArt />
         </div>
       </BentoGrid>
     </section>

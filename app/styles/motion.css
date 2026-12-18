@@ -1,4 +1,8 @@
 @media (prefers-reduced-motion: no-preference) {
+  html:has(.home-page) {
+    scroll-behavior: smooth;
+  }
+
   .control-transition {
     transition:
       background-color var(--motion-fast) var(--ease-standard),

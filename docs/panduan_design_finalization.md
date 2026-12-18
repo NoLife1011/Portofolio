@@ -1,5 +1,9 @@
 # Panduan desain dan visual
 
+Latar bintang menyambung dari navigasi sampai footer dan dipakai juga pada detail karya serta halaman 404. Beranda memakai planet bercincin, Tentang memakai bulan, Keahlian memakai konstelasi, Karya memakai planet dan sabuk asteroid, dan Kontak memakai nebula serta bintang jatuh statis. Tautan bagian beranda memakai gulir vertikal halus. Parallax dekoratif terbatas 12 px pada desktop yang mendukungnya. Pengaturan reduced motion menonaktifkan kedua gerakan.
+
+**Pembaruan 18 Desember 2026.** Pemilik memilih tema luar angkasa. Arahan ini menggantikan motif Jepang, siluet anonim, dan sapuan kuas pada ilustrasi pembuka dalam panduan sebelumnya. Versi lokal memakai planet biru bercincin, bulan kecil, bintang, dan garis orbit. Area baca memakai latar bintang yang lebih redup. Komposisi masih menunggu tinjauan pemilik. Palet Midnight Blue, tipografi Cinematic Brush, grid, aksesibilitas, dan aturan gerak tetap berlaku.
+
 - [Design Finalization & Design-to-Development Handoff v2.0](#panduan-design-finalization)
 - [Panduan Color System & Accessibility v1.4](#panduan-color-system)
 - [Panduan Typography System v1.5 — Cinematic Brush](#panduan-typography-system)

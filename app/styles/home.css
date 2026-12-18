@@ -4,86 +4,90 @@
 .development-notice {
   margin-top: 2rem;
 }
+
 .hero-art {
   position: relative;
-  min-height: 28rem;
+  aspect-ratio: 500 / 440;
+  width: 100%;
+  max-width: 38rem;
+  justify-self: center;
   isolation: isolate;
-  overflow: hidden;
-  border-radius: 50% 50% 0 0;
-  background: var(--gradient-glow);
 }
-.hero-art::after {
+.hero-art::before {
   content: "";
   position: absolute;
+  inset: -5%;
+  background: radial-gradient(ellipse, var(--accent-primary), transparent 68%);
+  opacity: 0.56;
+}
+.celestial-art {
+  position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, var(--bg-canvas), transparent 75%);
-}
-.hero-moon {
-  position: absolute;
-  top: 12%;
-  left: 20%;
-  width: 65%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid var(--border-functional);
-  box-shadow:
-    inset -1rem 0 4rem var(--bg-card),
-    0 0 3rem var(--bg-card-elevated);
-  background: var(--gradient-lunar);
-  opacity: 0.4;
-}
-.hero-figure {
-  position: absolute;
-  bottom: 0;
-  left: 35%;
-  width: 32%;
-  height: 54%;
-}
-.figure-head {
-  position: absolute;
-  left: 25%;
-  top: 0;
-  width: 50%;
-  height: 32%;
-  border-radius: 50% 50% 40% 40%;
-  background: var(--bg-canvas);
-}
-.figure-body {
-  position: absolute;
-  bottom: -10%;
   width: 100%;
-  height: 85%;
-  border-radius: 45% 45% 0 0;
-  background: var(--bg-canvas);
-  box-shadow: -1px 0 var(--border-functional);
+  height: 100%;
+  pointer-events: none;
+  color: var(--accent-soft);
 }
-.hero-horizon {
-  position: absolute;
-  inset: 66% -20% auto;
-  height: 35%;
-  border-top: 1px solid var(--border-functional);
-  border-radius: 50%;
-  transform: rotate(-12deg);
-  opacity: 0.4;
+.orbital-star,
+.star-cluster {
+  color: var(--text-primary);
+  filter: drop-shadow(0 0 5px var(--accent-azure));
 }
-.hero-brush {
-  position: absolute;
-  left: 8%;
-  bottom: 10%;
-  width: 80%;
-  height: 7%;
-  background: var(--accent-primary);
-  transform: rotate(-12deg);
+@media (prefers-reduced-motion: no-preference) {
+  .star-thread {
+    stroke-dasharray: 1;
+    animation: thread-enter var(--motion-cinematic) var(--ease-cinematic) both;
+  }
+  .star-rings {
+    animation: rings-enter var(--motion-cinematic) var(--ease-cinematic) both;
+  }
+  .star-cluster {
+    animation: star-shimmer var(--motion-cinematic) alternate 4;
+  }
+}
+@keyframes thread-enter {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes rings-enter {
+  from {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes star-shimmer {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+.section-title::before {
+  content: "";
+  display: inline-block;
+  margin-right: 0.4em;
+  width: 0.62em;
+  height: 0.82em;
+  background: var(--gradient-lunar);
   clip-path: polygon(
-    0 35%,
-    89% 0,
-    100% 20%,
-    65% 50%,
-    96% 40%,
-    8% 100%,
-    18% 65%
+    50% 0,
+    59% 40%,
+    100% 50%,
+    59% 60%,
+    50% 100%,
+    41% 60%,
+    0 50%,
+    41% 40%
   );
-  opacity: 0.5;
 }
 .home-sections > section {
   padding-block: calc(var(--section-space) / 2);
@@ -183,7 +187,7 @@
     padding-block: 2rem 3rem;
   }
   .hero-art {
-    min-height: clamp(12rem, 56vw, 20rem);
+    max-width: 26rem;
   }
   .preview-art {
     padding: 1.25rem;

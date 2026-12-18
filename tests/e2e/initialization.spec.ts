@@ -14,9 +14,13 @@ test("static home is accessible without JavaScript", async ({ browser }) => {
       "content",
       "noindex, nofollow",
     );
-    await expect(page.locator("main")).toHaveCSS(
+    await expect(page.locator("body")).toHaveCSS(
       "background-color",
       "rgb(2, 6, 14)",
+    );
+    await expect(page.locator("body")).toHaveCSS(
+      "background-image",
+      /radial-gradient/,
     );
   } finally {
     await context.close();

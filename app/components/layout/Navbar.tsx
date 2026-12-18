@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { Menu, X } from "lucide-react";
+import { Menu, Orbit, X } from "lucide-react";
 import { navigation } from "~/content/navigation";
 import { IconButton } from "~/components/ui/IconButton";
 import { Container } from "./Container";
@@ -75,6 +75,11 @@ export function Navbar() {
               className="flex min-h-11 items-center rounded-input px-4 font-heading font-bold"
               onClick={closeMenu}
             >
+              <Orbit
+                size={21}
+                aria-hidden="true"
+                className="mr-2 hidden shrink-0 text-link sm:block"
+              />
               Farrel R P
             </Link>
             <nav

@@ -2,7 +2,7 @@
 
 ## Ringkasan praktis
 
-Bangun portofolio Frontend Developer bergaya Neo-Japanese Midnight Bento / Silent Midnight. V1 mencakup beranda, karya dan studi kasus, kontak, responsivitas, aksesibilitas, serta metadata. Gunakan konten terkonfirmasi dan quality gates yang disetujui.
+Bangun portofolio Frontend Developer bertema luar angkasa dengan tata letak bento dan palet Midnight Blue. V1 mencakup beranda, karya dan studi kasus, kontak, responsivitas, aksesibilitas, serta metadata. Gunakan konten terkonfirmasi dan quality gates yang disetujui.
 
 ## Tujuan
 
@@ -29,16 +29,16 @@ Website portofolio merupakan proyek utama. Aplikasi contoh dalam draft awal tida
 
 ## Konsep visual
 
-**Neo-Japanese Midnight Bento (v1.9, nama kerja)** adalah pengembangan Cozy Bento & Dark Showcase: latar gelap bernuansa Midnight Blue dengan atmosfer malam yang sinematik, kartu modular membulat, ruang lega, pratinjau karya dominan, dan interaksi lembut, diperkaya estetika Jepang-modern, inspirasi anime dan budaya otaku secara subtil, serta ekspresi abstrak yang terkontrol. Identitas ini tetap diarahkan kepada recruiter. Alur baca tetap runtut dari atas ke bawah.
+**Tema luar angkasa** dipilih pemilik pada 18 Desember 2026. Planet dan orbit memberi identitas pada pembuka. Pertahankan kartu modular membulat, ruang lega, pratinjau karya dominan, dan interaksi lembut agar recruiter mudah membaca profil dari atas ke bawah.
 
 ### Aturan visual
 
 | ID | Aturan |
 | --- | --- |
-| V-01 | Gunakan Neo-Japanese Midnight Bento sebagai arah visual. |
+| V-01 | Gunakan tema luar angkasa dengan tata letak bento. |
 | V-02 | Pertahankan dark theme dengan Midnight Blue sebagai fondasi. |
-| V-03 | Gunakan estetika Jepang modern sebagai identitas dekoratif. |
-| V-04 | Inspirasi anime dan budaya otaku diperbolehkan secara subtil, bukan sebagai tema fanpage. |
+| V-03 | Gunakan planet, bintang, dan orbit sebagai identitas dekoratif. |
+| V-04 | Redupkan latar bintang di area baca. |
 | V-05 | Gunakan elemen abstrak yang artistik dan terkontrol. |
 | V-06 | Komposisi asimetris diperbolehkan tanpa mengganggu alur baca, navigasi, atau urutan fokus. |
 | V-07 | Utamakan ruang kosong dan hierarki visual. |
@@ -50,7 +50,9 @@ Website portofolio merupakan proyek utama. Aplikasi contoh dalam draft awal tida
 | V-13 | Bahasa Indonesia tetap menjadi bahasa antarmuka utama. Aksen tulisan Jepang bersifat opsional dan dekoratif, bukan pengganti navigasi, label, atau informasi penting; maknanya harus diperiksa sebelum digunakan. |
 | V-14 | Sederhanakan dekorasi pada mobile tanpa menghilangkan identitas desain atau menyebabkan overflow horizontal. |
 
-### Art Direction v1.3
+### Riwayat Art Direction v1.3 dan eksplorasi sebelumnya
+
+Arahan ilustrasi berikut dan persetujuan mockup lama berlaku sebagai riwayat. Untuk tema saat ini, ikuti [pembaruan panduan desain](panduan_design_finalization.md) dan V-01–V-14.
 
 Keputusan pemilik: Hybrid (Midnight Anime Cinematic, Abstract Digital Fluid, Japanese Manga Editorial), Anonymous Character, dan intensitas otaku Subtle. Siluet anonim adalah arahan ilustrasi dekoratif, bukan pengganti profil asli. Inspirasi Jepang dan manga tidak mendominasi antarmuka. Rincian dan status usulan penerapan terdapat pada [Art Direction Guidelines](panduan_design_finalization.md#panduan-art-direction).
 
@@ -136,7 +138,7 @@ Pemilik menyatakan 7/7 aspek visual sesuai. Gunakan [panduan visual mockup](pand
 - Kontak dan pengiriman formulir melalui Formspree, validasi server, spam protection, status submission, notifikasi inbox dan Reply-To diverifikasi; pemberitahuan privasi tersedia sebelum publikasi.
 - Alur utama dapat digunakan dengan keyboard dan pengaturan pengurangan animasi dihormati.
 - Arah artistik mengikuti keputusan Hybrid, Anonymous Character, dan Subtle; visual karakter tidak disajikan sebagai foto asli pemilik.
-- Penerapan estetika Jepang dan abstraksi mengikuti V-01–V-14, tidak menutupi konten atau kontrol, serta tetap nyaman pada mobile dan desktop.
+- Dekorasi luar angkasa mengikuti V-01–V-14, tidak menutupi konten atau kontrol, serta tetap nyaman pada mobile dan desktop.
 
 - Color System v1.4 diterapkan sesuai token dan CS-01–CS-10; kontras teks, komponen dan state, termasuk focus-visible, diperiksa pada implementasi.
 

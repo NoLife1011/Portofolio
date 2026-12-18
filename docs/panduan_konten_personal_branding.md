@@ -452,6 +452,8 @@ Mengikuti [Asset Management v2.6](panduan_konten_personal_branding.md#panduan-as
 
 Sebelum status siap publikasi: konfirmasi sumber, izin, privasi, keaslian, kualitas, alt text jika relevan, ukuran, path valid, dan hasil pengujian. Untuk pengukuran payload awal, catat viewport, DPR, kondisi cache/jaringan, tanggal, jumlah byte gambar/font aktual dan pengecualian. Tidak ada ukuran aktual atau izin yang direka.
 
-### Dekorasi CSS Tahap 4
+### Ilustrasi luar angkasa
 
-HeroSection.tsx dan app/styles/home.css memuat komposisi bulan, siluet anonim, serta aksen brush yang dibuat dari bentuk CSS dalam sesi implementasi ini. Sumbernya adalah kode lokal tanpa gambar pihak ketiga. Dekorasi tidak menggambarkan pemilik dan disembunyikan dari pembaca layar. Komposisi ini masih menunggu review visual. Preview berbentuk jendela di DevelopmentSections.tsx adalah ilustrasi placeholder yang dihapus dari build statis.
+Ilustrasi planet bercincin dan bulan di `app/features/home/sections/CelestialArt.tsx` dibuat langsung dalam SVG lokal. Ornamen bintang dan rantai terinspirasi dari tiga referensi pemilik. Berkas gambar referensi tidak disertakan. Latar bintang dibuat dengan CSS di `app/styles/base.css` dan aksen bagian di `app/styles/home.css`. Ikon Orbit di navigasi dan footer berasal dari Lucide (ISC, dengan bagian Feather berlisensi MIT, lihat `node_modules/lucide-react/LICENSE`). Ilustrasi bersifat dekoratif dan disembunyikan dari pembaca layar. Komposisi masih menunggu tinjauan pemilik.
+
+Bulan, planet, dan nebula di bagian beranda dibuat dengan CSS lokal di `app/styles/space.css`. Konstelasi di `app/styles/constellation.svg` adalah ilustrasi orisinal yang dimuat sebagai latar dekoratif.

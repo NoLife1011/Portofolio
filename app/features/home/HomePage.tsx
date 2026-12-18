@@ -13,7 +13,7 @@ export function HomePage() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="min-h-screen bg-canvas text-content"
+      className="home-page min-h-screen text-content"
     >
       <Container>
         <script
